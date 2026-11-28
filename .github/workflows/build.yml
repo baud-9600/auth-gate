@@ -1,0 +1,22 @@
+name: build
+
+on: [push, pull_request, workflow_dispatch]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      # unveil() and pledge() are OpenBSD-only, so the build needs an OpenBSD VM.
+      - uses: vmactions/openbsd-vm@v1
+        with:
+          run: cc -O2 -Wall -Wextra -o auth-gate auth-gate.c

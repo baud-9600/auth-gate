@@ -1,5 +1,7 @@
 # auth-gate
 
+[![build](https://github.com/baud-9600/auth-gate/actions/workflows/build.yml/badge.svg)](https://github.com/baud-9600/auth-gate/actions/workflows/build.yml)
+
 A small CGI gate for OpenBSD's httpd and slowcgi that serves a static site only
 to browsers that run a tiny JavaScript challenge. It is a crawler filter, not
 authentication: any client that executes JavaScript and keeps cookies gets in.
